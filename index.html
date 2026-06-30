@@ -16,8 +16,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* ── Page wrapper ── */
     .page { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
 
+    /* ── Header ── */
     .ws-header { background: linear-gradient(135deg, #C1272D, #6B2D5C); border-radius: 12px; padding: 28px 32px; margin-bottom: 24px; }
     .ws-header-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: rgba(255,255,255,.6); margin-bottom: 6px; }
     .ws-header-title { font-size: 24px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 14px; }
@@ -25,11 +27,13 @@
     .ws-header-meta-item { font-size: 13px; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 6px; }
     .ws-header-meta-item strong { color: #fff; }
 
+    /* ── About box ── */
     .ws-about { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
     .ws-about-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #C1272D; margin-bottom: 8px; }
     .ws-about p { font-size: 14px; color: #555; line-height: 1.7; margin-bottom: 8px; }
     .ws-about p:last-child { margin-bottom: 0; }
 
+    /* ── Learner fields ── */
     .ws-learner { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
     .ws-learner-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #C1272D; margin-bottom: 14px; }
     .ws-learner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -39,48 +43,60 @@
     .ws-learner-field select { cursor: pointer; }
     .channel-note { font-size: 13px; color: #C1272D; font-weight: 600; margin-top: 10px; padding: 10px 14px; background: #fff5f5; border-left: 3px solid #C1272D; border-radius: 0 6px 6px 0; display: none; }
 
+    /* ── Part sections ── */
     .ws-part { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
     .ws-part-header { background: linear-gradient(90deg, #C1272D, #6B2D5C); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
     .ws-part-title { font-size: 14px; font-weight: 800; color: #fff; }
     .ws-part-time { font-size: 12px; color: rgba(255,255,255,.65); }
     .ws-part-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
 
+    /* ── Prompt items ── */
     .ws-prompt { display: flex; flex-direction: column; gap: 8px; }
     .ws-prompt label { font-size: 14px; font-weight: 600; color: #222; line-height: 1.5; }
     .ws-prompt textarea { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; font-size: 14px; color: #222; background: #fff; resize: vertical; min-height: 90px; }
     .ws-prompt input[type="text"] { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; font-size: 14px; color: #222; background: #fff; width: 100%; }
     .ws-guidance { font-size: 12px; color: #888; font-style: italic; line-height: 1.55; }
+    .ws-criteria { font-size: 12px; color: #444; background: #f0fdf4; border-left: 3px solid #059669; padding: 8px 12px; border-radius: 0 6px 6px 0; line-height: 1.55; }
     .ws-rubric { font-size: 12px; color: #444; background: #f5f0f8; border-left: 3px solid #6B2D5C; padding: 8px 12px; border-radius: 0 6px 6px 0; line-height: 1.55; margin-top: 4px; }
 
+    /* ── Sequence list ── */
     .ws-seq-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
     .ws-seq-list li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #333; }
     .ws-seq-num { width: 48px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; text-align: center; font-family: inherit; }
 
+    /* ── Matching table ── */
     .ws-match-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 4px; }
     .ws-match-table th { padding: 10px 12px; background: #F5F5F5; border-bottom: 2px solid #e5e7eb; font-weight: 700; color: #222; text-align: left; }
     .ws-match-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; color: #333; vertical-align: middle; }
     .ws-match-table tr:last-child td { border-bottom: none; }
     .ws-match-table select { padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; font-size: 13px; color: #222; background: #fff; width: 100%; }
 
+    /* ── Channel scenario panels ── */
     .channel-panel { display: none; }
     .channel-panel.active { display: block; }
 
+    /* ── Divider ── */
     .ws-divider { border: none; border-top: 1px solid #e5e7eb; }
 
+    /* ── Submit section (screen) ── */
     .ws-submit { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 24px; margin-bottom: 20px; }
     .ws-submit-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #C1272D; margin-bottom: 14px; }
     .ws-submit-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; }
     .ws-submit-field { display: flex; flex-direction: column; gap: 5px; }
     .ws-submit-field label { font-size: 12px; font-weight: 700; color: #555; text-transform: uppercase; letter-spacing: .05em; }
-    .ws-submit-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #C1272D, #6B2D5C); color: #fff; font-size: 15px; font-weight: 700; padding: 14px 32px; border-radius: 50px; border: none; cursor: pointer; font-family: inherit; }
+    .ws-submit-field input { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; font-size: 14px; color: #222; }
+    .ws-submit-note { font-size: 13px; color: #666; line-height: 1.6; margin-bottom: 20px; }
+    .ws-submit-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(90deg, #C1272D, #6B2D5C); color: #fff; font-size: 15px; font-weight: 700; padding: 14px 32px; border-radius: 50px; border: none; cursor: pointer; font-family: inherit; text-decoration: none; }
     .ws-submit-btn:hover { opacity: .9; }
 
+    /* ── Expertise strip ── */
     .ws-expertise { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 24px; display: flex; align-items: flex-start; gap: 16px; }
     .ws-expertise-icon { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; background: linear-gradient(135deg, #C1272D, #6B2D5C); display: flex; align-items: center; justify-content: center; margin-top: 2px; }
     .ws-expertise-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
     .ws-expertise-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #C1272D; margin-bottom: 4px; }
     .ws-expertise-body { font-size: 14px; color: #333; line-height: 1.65; }
 
+    /* ── Print styles ── */
     @media print {
       body { background: #fff; font-size: 13px; }
       .page { padding: 0; max-width: 100%; }
@@ -97,6 +113,7 @@
 <body>
 <div class="page">
 
+  <!-- ── HEADER ── -->
   <div class="ws-header">
     <div class="ws-header-eyebrow">Proficiency Worksheet</div>
     <div class="ws-header-title">Selling Digital Literacy Pro V3</div>
@@ -107,6 +124,7 @@
     </div>
   </div>
 
+  <!-- ── ABOUT ── -->
   <div class="ws-about">
     <div class="ws-about-title">About This Worksheet</div>
     <p>This worksheet measures your readiness to sell Digital Literacy Pro V3. It has four parts covering product knowledge, customer application, demo and story fluency, and applied judgment.</p>
@@ -114,6 +132,7 @@
     <p>When you've completed all parts, press <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac), select <strong>Save as PDF</strong>, and email or Slack your completed PDF to <strong>Kyle Goldberg (kgoldberg@comptia.org)</strong>.</p>
   </div>
 
+  <!-- ── LEARNER FIELDS ── -->
   <div class="ws-learner">
     <div class="ws-learner-title">Your Information</div>
     <div class="ws-learner-grid">
@@ -144,6 +163,9 @@
     <div class="channel-note" id="channel-note"></div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- PART 1 — PRODUCT KNOWLEDGE -->
+  <!-- ══════════════════════════════════════════════════════════ -->
   <div class="ws-part">
     <div class="ws-part-header">
       <div class="ws-part-title">Part 1 — Product Knowledge</div>
@@ -154,31 +176,39 @@
       <div class="ws-prompt">
         <label for="ws-1-1">1. In one or two sentences, explain what Digital Literacy Pro V3 is and who it is designed for.</label>
         <textarea id="ws-1-1" placeholder="Write your response here..."></textarea>
+        <p class="ws-guidance">Strong responses name the target learner (secondary ed students, adult learners new to technology), describe the product as a comprehensive foundational technology course, and mention the CompCert credential outcome.</p>
       </div>
 
       <div class="ws-prompt">
         <label for="ws-1-2">2. What are the four CertMaster learning product offerings available in Digital Literacy Pro? Name each one and describe it in one sentence.</label>
         <textarea id="ws-1-2" placeholder="Write your response here..."></textarea>
+        <p class="ws-guidance">Name all four: CertMaster Learn (the primary learning environment), CertMaster Perform (hands-on activities), CertMaster Study (adaptive exam prep), CertMaster Labs (virtual lab environment). Do not substitute alternate names.</p>
       </div>
 
       <div class="ws-prompt">
         <label for="ws-1-3">3. What is the difference between the CompCert a student earns from Digital Literacy Pro and a standard course completion certificate?</label>
         <input type="text" id="ws-1-3" placeholder="Write your response here...">
+        <p class="ws-guidance">Strong responses articulate that the CompCert requires passing a competency assessment — it validates that the student acquired the skills, not just that they completed the content.</p>
       </div>
 
       <div class="ws-prompt">
         <label for="ws-1-4">4. Name two topics covered in Digital Literacy Pro V3 that are NOT covered in CompTIA Tech+ (FC0-U71).</label>
         <input type="text" id="ws-1-4" placeholder="Write your response here...">
+        <p class="ws-guidance">Acceptable answers: digital citizenship, keyboarding skills, specific software application skills (Word, Excel, PowerPoint), project management basics. Do not accept answers that are actually in the Tech+ exam domains.</p>
       </div>
 
       <div class="ws-prompt">
         <label for="ws-1-5">5. A customer asks: "How does Digital Literacy Pro compare to SimNet?" Give a one-sentence response that focuses on the strongest differentiator.</label>
         <input type="text" id="ws-1-5" placeholder="Write your response here...">
+        <p class="ws-guidance">Strongest differentiator: DLP is available self-paced for individual learners (SimNet requires ILT), and the CompCert validates competency rather than completion. Responses that focus on price are acceptable but not the strongest answer.</p>
       </div>
 
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- PART 2 — CUSTOMER APPLICATION -->
+  <!-- ══════════════════════════════════════════════════════════ -->
   <div class="ws-part">
     <div class="ws-part-header">
       <div class="ws-part-title">Part 2 — Customer Application</div>
@@ -188,6 +218,7 @@
 
       <p style="font-size:13px;color:#888;font-style:italic">Select your primary channel above to display your scenario.</p>
 
+      <!-- Academic — K-12 -->
       <div class="channel-panel" id="p2-k12">
         <div class="ws-prompt">
           <label for="ws-2-k12">Scenario — Academic — K-12: A high school principal tells you her district just received notice that the state will require demonstrated digital literacy competency for high school graduation beginning in two academic years. She has no current curriculum solution. Describe your recommended approach for this conversation in 3–5 sentences.</label>
@@ -195,6 +226,7 @@
         </div>
       </div>
 
+      <!-- Academic — Higher Ed -->
       <div class="channel-panel" id="p2-hed">
         <div class="ws-prompt">
           <label for="ws-2-hed">Scenario — Academic — Higher Ed: A community college director of curriculum tells you incoming students consistently lack the digital skills to succeed in online coursework, and the college's first-year retention rate is suffering as a result. What is your recommended approach? 3–5 sentences.</label>
@@ -202,6 +234,7 @@
         </div>
       </div>
 
+      <!-- Enterprise -->
       <div class="channel-panel" id="p2-ent">
         <div class="ws-prompt">
           <label for="ws-2-ent">Scenario — Enterprise: A VP of Learning and Development at a mid-size company tells you their IT onboarding program is failing — new hires are arriving without foundational digital skills and it's slowing their ramp time significantly. He's looking for a scalable solution that doesn't require instructor-led facilitation and can demonstrate measurable skill outcomes to HR leadership. What is your recommended approach? 3–5 sentences.</label>
@@ -209,6 +242,7 @@
         </div>
       </div>
 
+      <!-- Government -->
       <div class="channel-panel" id="p2-gov">
         <div class="ws-prompt">
           <label for="ws-2-gov">Scenario — Government: A state workforce development director is looking for a digital skills solution to deploy through workforce training centers serving adults transitioning into technology-based employment. Her program operates across 40 sites with mixed device environments and no dedicated IT support. What is your recommended approach? 3–5 sentences.</label>
@@ -216,6 +250,7 @@
         </div>
       </div>
 
+      <!-- Partner -->
       <div class="channel-panel" id="p2-par">
         <div class="ws-prompt">
           <label for="ws-2-par">Scenario — Partner: A training delivery partner who currently sells CompTIA A+ and Security+ prep to corporate clients asks whether Digital Literacy Pro fits their catalog. Their clients are mid-size companies looking to build a technology talent pipeline internally. What is your recommended approach for this conversation? 3–5 sentences.</label>
@@ -226,6 +261,9 @@
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- PART 3 — DEMO & STORY FLUENCY -->
+  <!-- ══════════════════════════════════════════════════════════ -->
   <div class="ws-part">
     <div class="ws-part-header">
       <div class="ws-part-title">Part 3 — Demo &amp; Story Fluency</div>
@@ -233,18 +271,20 @@
     </div>
     <div class="ws-part-body">
 
+      <!-- 3a -->
       <div class="ws-prompt">
-        <label>3a. Sequence the four hands-on activity types in Digital Literacy Pro V3 from simplest to most complex by entering a number (1–4) next to each item. Enter 1 for simplest, 4 for most complex.</label>
+        <label>3a. Sequence the three hands-on activity types in Digital Literacy Pro V3 from simplest to most complex by entering a number (1–3) next to each item. Enter 1 for simplest, 3 for most complex.</label>
         <ul class="ws-seq-list">
-          <li><input type="number" class="ws-seq-num" min="1" max="4" placeholder="—" id="seq-ai"> AI Scenario Activities</li>
-          <li><input type="number" class="ws-seq-num" min="1" max="4" placeholder="—" id="seq-vm"> VM Labs</li>
-          <li><input type="number" class="ws-seq-num" min="1" max="4" placeholder="—" id="seq-in"> Interactives</li>
-          <li><input type="number" class="ws-seq-num" min="1" max="4" placeholder="—" id="seq-sl"> Simulation Labs</li>
+          <li><input type="number" class="ws-seq-num" min="1" max="3" placeholder="—" id="seq-ai"> AI Scenario Activities</li>
+          <li><input type="number" class="ws-seq-num" min="1" max="3" placeholder="—" id="seq-in"> Interactives</li>
+          <li><input type="number" class="ws-seq-num" min="1" max="3" placeholder="—" id="seq-sl"> Simulation Labs</li>
         </ul>
+        <p class="ws-guidance">Correct order (simplest to most complex): Interactives (1) → AI Scenario Activities (2) → Simulation Labs (3).</p>
       </div>
 
       <hr class="ws-divider">
 
+      <!-- 3b -->
       <div class="ws-prompt">
         <label>3b. Match each Digital Literacy Pro feature to the customer pain point it most directly addresses. Select from the dropdown for each row.</label>
         <table class="ws-match-table">
@@ -273,10 +313,12 @@
             </tr>
           </tbody>
         </table>
+        <p class="ws-guidance">Correct matches: Module 6 → AI curriculum with safeguards. CompCert → proof of skill. Self-paced delivery → no ILT dependency. DLP → Tech+ pathway → foundational to certification progression.</p>
       </div>
 
       <hr class="ws-divider">
 
+      <!-- 3c -->
       <div class="ws-prompt">
         <label for="ws-3-c">3c. Think of a real customer or prospect in your pipeline. Write the opening two sentences of your Digital Literacy Pro product story for that customer. Your opening should establish Story Purpose — grounded in the customer's specific problem — and introduce your Common Narrative Thread. Do not open with the product name or a feature.</label>
         <textarea id="ws-3-c" placeholder="Write your response here..."></textarea>
@@ -285,6 +327,9 @@
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- PART 4 — APPLIED JUDGMENT -->
+  <!-- ══════════════════════════════════════════════════════════ -->
   <div class="ws-part">
     <div class="ws-part-header">
       <div class="ws-part-title">Part 4 — Applied Judgment</div>
@@ -294,44 +339,57 @@
 
       <p style="font-size:13px;color:#888;font-style:italic">Select your primary channel above to display your situation.</p>
 
+      <!-- Academic — K-12 -->
       <div class="channel-panel" id="p4-k12">
         <div class="ws-prompt">
           <label for="ws-4-k12">Situation — Academic — K-12: A high school district technology director tells you she loves the product, but her district already purchased a competing solution last year and has one year left on the contract. She asks: "Should I come back to you next year?" How do you respond, and what do you do in the meantime? 3–5 sentences.</label>
           <textarea id="ws-4-k12" placeholder="Write your response here..."></textarea>
+          <p class="ws-rubric"><strong>Rubric:</strong> 1 pt — proposes a follow-up plan; 2 pts — proposes a specific follow-up, offers immediate value, and plants the credential differentiator for renewal.</p>
         </div>
       </div>
 
+      <!-- Academic — Higher Ed -->
       <div class="channel-panel" id="p4-hed">
         <div class="ws-prompt">
           <label for="ws-4-hed">Situation — Academic — Higher Ed: A community college administrator says he wants to deploy Digital Literacy Pro but only for students who fail a digital skills placement test — not all incoming students. His budget is limited and he wants to start small. Should you accept this framing, push back, or propose an alternative? Explain your recommendation and reasoning in 3–5 sentences.</label>
           <textarea id="ws-4-hed" placeholder="Write your response here..."></textarea>
+          <p class="ws-rubric"><strong>Rubric:</strong> 1 pt — accepts or rejects the framing without proposing a nuanced path; 2 pts — proposes a start-small-and-expand approach with specific reasoning tied to outcomes and data.</p>
         </div>
       </div>
 
+      <!-- Enterprise -->
       <div class="channel-panel" id="p4-ent">
         <div class="ws-prompt">
           <label for="ws-4-ent">Situation — Enterprise: An L&D director at a large company has agreed to pilot Digital Literacy Pro with one department of 50 employees. After the pilot wraps, she says results were positive but her CHRO is asking for "proof it moved the needle before we scale." How do you help her build the case for expansion? 3–5 sentences.</label>
           <textarea id="ws-4-ent" placeholder="Write your response here..."></textarea>
+          <p class="ws-rubric"><strong>Rubric:</strong> 1 pt — recommends sharing results without a specific expansion strategy; 2 pts — builds a specific internal selling strategy using CompCert data connected to the original business problem.</p>
         </div>
       </div>
 
+      <!-- Government -->
       <div class="channel-panel" id="p4-gov">
         <div class="ws-prompt">
           <label for="ws-4-gov">Situation — Government: A state education agency program officer tells you her department wants to recommend Digital Literacy Pro to districts through a state digital equity grant program, but her director is asking whether the product "actually works" and wants to see evidence before issuing the recommendation. How do you respond? 3–5 sentences.</label>
           <textarea id="ws-4-gov" placeholder="Write your response here..."></textarea>
+          <p class="ws-rubric"><strong>Rubric:</strong> 1 pt — offers general reassurance without a specific evidence strategy; 2 pts — builds a specific evidence case using the CompCert mechanism and offers a concrete reference or case study connection.</p>
         </div>
       </div>
 
+      <!-- Partner -->
       <div class="channel-panel" id="p4-par">
         <div class="ws-prompt">
           <label for="ws-4-par">Situation — Partner: A training partner who recently added Digital Literacy Pro to their catalog tells you their first three client conversations resulted in no deals — customers kept saying "we already handle this internally." They're questioning whether DLP is worth keeping in the catalog. How do you respond, and what do you recommend they change about their approach? 3–5 sentences.</label>
           <textarea id="ws-4-par" placeholder="Write your response here..."></textarea>
+          <p class="ws-rubric"><strong>Rubric:</strong> 1 pt — offers general encouragement without diagnosing the root cause; 2 pts — accurately diagnoses the Story Purpose failure and provides a specific reframe the partner can use immediately.</p>
         </div>
       </div>
 
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- SUBMIT -->
+  <!-- ══════════════════════════════════════════════════════════ -->
   <div class="ws-submit">
     <div class="ws-submit-title">Save &amp; Submit Your Worksheet</div>
     <div class="ws-submit-grid">
@@ -354,6 +412,7 @@
     </button>
   </div>
 
+  <!-- ── EXPERTISE STRIP ── -->
   <div class="ws-expertise">
     <div class="ws-expertise-icon">
       <svg viewBox="0 0 24 24">

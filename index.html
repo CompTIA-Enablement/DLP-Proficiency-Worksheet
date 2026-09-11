@@ -96,6 +96,13 @@
     .ws-expertise-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #C1272D; margin-bottom: 4px; }
     .ws-expertise-body { font-size: 14px; color: #333; line-height: 1.65; }
 
+    /* ── PRINT-CAPTURE VALUES ──
+       Every textarea, text input, number input, and select gets a paired
+       .print-value element. On screen it stays hidden; right before
+       printing, JS copies the field's current value into it in full (no
+       height/scroll limits) so nothing typed gets clipped in the PDF. */
+    .print-value { display: none; }
+
     /* ── Print styles ── */
     @media print {
       body { background: #fff; font-size: 13px; }
@@ -104,9 +111,30 @@
       .ws-part-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .ws-submit-btn, .ws-expertise, .channel-note { display: none !important; }
       .ws-part { break-inside: avoid; page-break-inside: avoid; }
-      .ws-prompt textarea, .ws-prompt input[type="text"] { border: 1px solid #ccc; min-height: 60px; }
       .channel-panel { display: block !important; }
       .channel-panel:not(.active) .ws-prompt { display: none; }
+
+      /* Hide the live, height-limited form controls in print... */
+      .ws-prompt textarea, .ws-prompt input[type="text"], .ws-seq-num, .ws-match-table select { display: none !important; }
+
+      /* ...and show the fully-expanded static copy instead. */
+      .print-value {
+        display: block !important;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.55;
+        color: #222;
+        background: #fff;
+        min-height: 18px;
+      }
+      .print-value.empty { color: #999; font-style: italic; }
+      .print-value.inline-value { display: inline-block !important; margin-left: 6px; padding: 4px 10px; min-width: 30px; text-align: center; }
     }
   </style>
 </head>
@@ -119,7 +147,6 @@
     <div class="ws-header-title">Selling Digital Literacy Pro V3</div>
     <div class="ws-header-meta">
       <div class="ws-header-meta-item"><strong>4 Parts</strong> · ~15–20 minutes</div>
-      <div class="ws-header-meta-item"><strong>Submit to:</strong> Kyle Goldberg — kgoldberg@comptia.org</div>
       <div class="ws-header-meta-item"><strong>Results:</strong> within 5 business days</div>
     </div>
   </div>
@@ -129,7 +156,7 @@
     <div class="ws-about-title">About This Worksheet</div>
     <p>This worksheet measures your readiness to sell Digital Literacy Pro V3. It has four parts covering product knowledge, customer application, demo and story fluency, and applied judgment.</p>
     <p><strong>What constitutes proficient performance:</strong> Responses are specific (not generic), accurate (no overclaiming or feature confusion), and customer-relevant (connected to real buyer motivations). Evaluators are looking for evidence that you can have a confident, honest Digital Literacy Pro conversation — not for perfect recall of product specifications.</p>
-    <p>When you've completed all parts, press <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac), select <strong>Save as PDF</strong>, and email or Slack your completed PDF to <strong>Kyle Goldberg (kgoldberg@comptia.org)</strong>.</p>
+    <p><strong>To save your completed worksheet as PDF:</strong> Click the <strong>Save as PDF</strong> button at the bottom of the page, or press <strong>Ctrl+P</strong> (Windows) / <strong>Cmd+P</strong> (Mac) and select <strong>Save as PDF</strong> as the destination. All responses on this page will be captured. Then upload and submit your proficiency worksheet using <a href="https://app.smartsheet.com/b/form/4c5f386bf6674cb59949bd916a95c497" target="_blank" rel="noopener noreferrer">this form</a>. Results will be shared within 5 business days.</p>
   </div>
 
   <!-- ── LEARNER FIELDS ── -->
@@ -386,10 +413,10 @@
       </div>
       <div class="ws-submit-field">
         <label>Step 3</label>
-        <p style="font-size:13px;color:#555;line-height:1.55;padding-top:4px">Email or Slack your PDF to <strong>Kyle Goldberg</strong> at <strong>kgoldberg@comptia.org</strong>. Results within 5 business days.</p>
+        <p style="font-size:13px;color:#555;line-height:1.55;padding-top:4px">Upload and submit your proficiency worksheet using <a href="https://app.smartsheet.com/b/form/4c5f386bf6674cb59949bd916a95c497" target="_blank" rel="noopener noreferrer">this form</a>. Results will be shared within 5 business days.</p>
       </div>
     </div>
-    <button class="ws-submit-btn" onclick="window.print()">
+    <button class="ws-submit-btn" id="save-pdf-btn" type="button">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
       Save as PDF
     </button>
@@ -443,6 +470,67 @@ function setChannel(val) {
   if (p2) p2.classList.add('active');
   if (p4) p4.classList.add('active');
 }
+
+/* ── PRINT CAPTURE ──
+   Right before the page prints, copy the live value of every textarea,
+   text input, number input, and select into a plain static element placed
+   right after it. That static copy has no fixed height and no scrolling,
+   so the full text — no matter how long — is guaranteed to appear in the
+   printed PDF. The live controls are hidden in print via CSS; the static
+   copies are shown only in print via CSS. Nothing changes on screen. */
+function getOrCreatePrintValue(el, extraClass) {
+  var pv = el.nextElementSibling;
+  if (!pv || !pv.classList || !pv.classList.contains('print-value')) {
+    pv = document.createElement('div');
+    pv.className = 'print-value' + (extraClass ? ' ' + extraClass : '');
+    el.parentNode.insertBefore(pv, el.nextSibling);
+  }
+  return pv;
+}
+
+function captureAllFieldsForPrint() {
+  document.querySelectorAll('.ws-prompt textarea, .ws-prompt input[type="text"]').forEach(function (el) {
+    var pv = getOrCreatePrintValue(el);
+    var val = (el.value || '').trim();
+    if (val.length) {
+      pv.textContent = val;
+      pv.classList.remove('empty');
+    } else {
+      pv.textContent = '(No response provided)';
+      pv.classList.add('empty');
+    }
+  });
+
+  document.querySelectorAll('.ws-seq-num').forEach(function (el) {
+    var pv = getOrCreatePrintValue(el, 'inline-value');
+    var val = (el.value || '').trim();
+    if (val.length) {
+      pv.textContent = val;
+      pv.classList.remove('empty');
+    } else {
+      pv.textContent = '—';
+      pv.classList.add('empty');
+    }
+  });
+
+  document.querySelectorAll('.ws-match-table select').forEach(function (el) {
+    var pv = getOrCreatePrintValue(el);
+    var val = el.value;
+    if (val && val.length) {
+      pv.textContent = val;
+      pv.classList.remove('empty');
+    } else {
+      pv.textContent = '(Not answered)';
+      pv.classList.add('empty');
+    }
+  });
+}
+
+window.addEventListener('beforeprint', captureAllFieldsForPrint);
+document.getElementById('save-pdf-btn').addEventListener('click', function () {
+  captureAllFieldsForPrint();
+  window.print();
+});
 </script>
 </body>
 </html>
